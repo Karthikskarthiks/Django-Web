@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .container {
+        width: 600px;
+        min-height: 500px;
+        margin: 50px auto;
+        padding: 40px;
+        border: 1px solid #0c0b0b;
+        border-radius: 20px;
+        background-color: #f3e3e3;
+        box-shadow: 0 4px 10px rgba(11, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+    }
+
+    .container {
+        margin-bottom: 50px;
+        display: flex;
+        text-align: center;
+    }
+
+    .container label {
+
+        width: 120px;
+        margin-right: 10px;
+        text-align: right;
+    }
+
+    .container input[type="file"],
+    .container input[type="text"],
+    .container input[type="email"],
+    .container input[type="number"],
+    .container input[type="date"]{
+    flex: 1;
+    padding: 5px 8px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    }
+
+    .container input[type="checkbox"] {
+        margin-left: 5px;
+    }
+
+    .btn{
+        display: block;  
+        margin-left:30%;
+
+    }
+
+    .container form div {
+    margin-bottom: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    }
+
+    .container .form label {
+    width: 120px;
+    text-align: right;
+    margin-right: 20px;
+    }
+
+
+</style>
+
+<div class="container">
+    <form action="" method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <div class="from_all">
+            <div class="form">
+                <label class="form-label">Name</label>
+                {{ employee_form.name }}
+            </div>
+
+            <div class="form">
+                <label class="form-label">Age :</label>
+                {{ employee_form.age }}
+            </div>
+
+            <div class="form">
+                <label class="form-label">Email :</label>
+                {{ employee_form.email }}
+            </div>
+
+            <div class="form">
+                <label class="form-label">Join Date :</label>
+                {{ employee_form.join_date }}
+            </div>
+            
+
+            <div class="form">
+                <label class="form-label">Degree :</label>
+                {{ employee_form.degree }}
+            </div>
+
+            <div class="form">
+                <label class="form-label">Profile Image :</label>
+                {{ employee_form.profile_image }}
+            </div>
+
+
+            <div class="form">
+                <label class="form-label">Resume :</label>
+                {{ employee_form.resume }}
+            </div>
+
+            <div class="form">
+                <label class="form-label">Video</label>
+                {{ employee_form.video }}
+            </div>
+
+            <div class="btn">
+                <button type="submit" class="btn btn-primary" value="Submit">Submit</button>
+            </div>
+        </div>
+    </form>
+
+
+</div>
+
+
+{% endblock %}

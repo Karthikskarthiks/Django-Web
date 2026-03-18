@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+
+
+{% block content %}
+<style>
+    .table-img {
+        max-width: 100px;
+        max-height: 100px;
+        height: auto;
+        border-radius: 5px;
+        object-fit: cover;
+        
+    }
+</style>
+<table class="table table-bordered text-center" style="width:100%; text-align: center; ">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Email</th>
+            <th>Join_Date</th>
+            <th>Degree</th>
+            <th>Profile_Image</th>
+            <th>Resume</th>
+            <th>Video</th>
+            <th>Update</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for i in get_details %}
+        <tr>
+            <td>{{i.name}}</td>
+            <td>{{i.age}}</td>
+            <td>{{i.email}}</td>
+            <td>{{i.join_date}}</td>
+            <td>{{i.degree}}</td>
+            <td>
+                {% if i.profile_image %}
+                <a href="{{ i.profile_image.url }}" target="_blank">
+                    <img src="{{ i.profile_image.url }}" class="table-img">
+                </a>
+                {% endif %}
+            </td>
+
+            <td>
+                {% if i.resume %}
+                <a href="{{ i.resume.url }}" target="_blank"> Resume</a>
+                {% endif %}
+            </td>
+            <td>
+                {% if i.video %}
+                <video width="200" controls>
+                    <source src="{{ i.video.url }}" type="video/mp4">
+                </video>
+                {% endif %}
+            </td>
+            <div class="btn">
+                <td>
+                    <a href="{% url 'update' i.id %}">
+                        <button class="btn btn-primary" style="border-color: rgb(113, 211, 61);">Update</button>
+                    </a>
+                </td>
+                <td>
+                    <a href="{% url 'delete' i.id %}">
+                        <button class="btn btn-primary" style="border-color: rgb(113, 211, 61);">Delete</button>
+                    </a>
+                </td>
+            </div>
+
+        </tr>
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}
